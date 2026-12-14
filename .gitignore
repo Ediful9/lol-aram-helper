@@ -1,0 +1,5 @@
+node_modules/
+dist/
+src-render/dist-render/
+*.log
+hook.txt

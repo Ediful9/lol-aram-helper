@@ -1,0 +1,56 @@
+{
+  "name": "lol-aram-helper",
+  "version": "0.2.0",
+  "description": "基于 LCU API 的 Electron + WebSocket 大乱斗助手示例（仅用于学习研究）",
+  "main": "main.js",
+  "scripts": {
+    "start": "node -e \"if (process.platform === 'win32') require('child_process').execSync('chcp 65001 > nul', {stdio: 'inherit'})\" && electron .",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "build-render": "vite build",
+    "build": "vite build && electron-builder --win --dir",
+    "build:win": "vite build && electron-builder --win",
+    "build:dir": "vite build && electron-builder --dir",
+    "test": "node --test test/lcu-utils.test.mjs test/utils.test.mjs"
+  },
+  "build": {
+    "appId": "com.lol.app",
+    "productName": "LOL小助手",
+    "files": [
+      "main.js",
+      "hook.js",
+      "preload.js",
+      "lcu-utils.js",
+      "package.json",
+      "src-render/dist-render/**/*",
+      "src-render/assets/ico.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src-render/assets/ico.ico"
+    },
+    "nsis": {
+      "installerIcon": "src-render/assets/ico.ico",
+      "uninstallerIcon": "src-render/assets/ico.ico",
+      "installerHeaderIcon": "src-render/assets/ico.ico"
+    },
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ]
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "axios": "^1.21.1",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "element-plus": "^2.14.8",
+    "vite": "^8.3.8",
+    "vue": "^3.5.45"
+  }
+}
